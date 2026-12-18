@@ -4,10 +4,53 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+function tiltProduct() {
+  const product = document.querySelector<HTMLElement>(".hero-product");
+  const cutout = product?.querySelector(".hero-cutout");
+  if (!product || !cutout) return;
+
+  const maxTilt = 2;
+  const ease = { duration: 0.6, ease: "power2.out" };
+  const pitch = gsap.quickTo(cutout, "rotationX", ease);
+  const yaw = gsap.quickTo(cutout, "rotationY", ease);
+  const lift = gsap.to(cutout, {
+    y: -3, scale: 1.005, duration: 0.5, ease: "power2.inOut", paused: true,
+  });
+
+  const follow = (event: MouseEvent) => {
+    const rect = product.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    pitch((1 - 2 * y) * maxTilt);
+    yaw((2 * x - 1) * maxTilt);
+  };
+
+  function enter(event: MouseEvent) {
+    lift.play();
+    follow(event);
+  }
+
+  function reset() {
+    lift.reverse();
+    pitch(0);
+    yaw(0);
+  }
+
+  product.addEventListener("mouseenter", enter);
+  product.addEventListener("mousemove", follow);
+  product.addEventListener("mouseleave", reset);
+  return () => {
+    product.removeEventListener("mouseenter", enter);
+    product.removeEventListener("mousemove", follow);
+    product.removeEventListener("mouseleave", reset);
+  };
+}
+
 export function Motion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
+    media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", tiltProduct);
     const header = ScrollTrigger.create({
       start: 32,
       end: "max+=1",

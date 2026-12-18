@@ -36,13 +36,22 @@ function Hero() {
   return (
     <section className="hero inset" id="inicio">
       <div className="hero-art">
-        <Image
-          src="/portada.webp"
-          width={1536}
-          height={1024}
-          alt="Porción de tarta de queso clásica junto a una caja naranja de Aristeo"
-          preload
-        />
+        <div className="hero-product">
+          <div className="hero-cutout">
+            <Image
+              src="/portada.webp"
+              width={1536}
+              height={1024}
+              alt="Porción de tarta de queso clásica junto a una caja naranja de Aristeo"
+              preload
+            />
+          </div>
+          <a className="featured" href="#carta" aria-label="Ver la Clásica en la carta">
+            <span className="mono">
+              Nuestra clásica<strong>Flor de Guía</strong>Ver la carta
+            </span>
+          </a>
+        </div>
       </div>
       <div className="headline">
         <p className="mono">// Obrador en Triana</p>
@@ -56,11 +65,6 @@ function Hero() {
           Ver la carta <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <a className="featured" href="#carta" aria-label="Ver la Clásica en la carta">
-        <span className="mono">
-          Nuestra clásica<strong>Flor de Guía</strong>Ver la carta
-        </span>
-      </a>
       <div className="details mono">
         <a href="#visitanos">
           Abrimos todos

@@ -73,26 +73,34 @@ nav a, .order-link { padding-block: .9rem; }
   display: grid;
   align-items: center;
   min-height: max(42rem, 100svh);
-  background: #200c06;
+  background: radial-gradient(ellipse 52% 64% at 79% 46%, #a4410e, #552009 48%, transparent 90%), #200c06;
   color: var(--cream);
 }
-.hero-art, .hero-art::after { position: absolute; inset: 0; }
 .hero-art {
+  position: absolute;
+  inset: 0;
   z-index: -1;
-  display: grid;
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
   animation: enter-photo 1.45s cubic-bezier(.2,.7,.25,1);
 }
-.hero-art::after {
-  content: "";
-  background: linear-gradient(180deg, #180900a1, transparent 22%, transparent 85%, #1c09055c);
+.hero-product {
+  position: relative;
+  width: min(60vw, 101svh);
+  margin-right: -.75vw;
+  perspective: 1200px;
 }
-.hero-art img {
-  margin-left: auto;
-  width: min(78%, 150svh);
-  mask-image: linear-gradient(90deg, transparent, black 26%),
-    linear-gradient(transparent, black 9%, black 94%, transparent);
-  mask-composite: intersect;
+.hero-cutout {
+  width: 125%;
+  margin-left: -25%;
+  transform-origin: 60% 50%;
+  pointer-events: none;
+  filter: drop-shadow(-1.2vw 2.4vw 1.8vw rgb(12 3 0 / 60%));
+}
+.hero-cutout img {
+  width: 100%;
+  mask: url("/portada-mask.svg") center / 100% 100% no-repeat;
 }
 .headline {
   width: fit-content;
@@ -142,16 +150,16 @@ h1 em {
 .details a { display: block; }
 .featured {
   position: absolute;
-  right: 12%;
-  bottom: 20%;
-  width: min(41%, 74svh);
-  height: 32%;
+  right: 23%;
+  bottom: 15%;
+  width: 73%;
+  height: 30%;
   transform: skewY(-15deg);
 }
 .featured span {
   position: absolute;
-  right: -15%;
-  bottom: 108%;
+  right: -16%;
+  top: 118%;
   width: max-content;
   padding: 1.15rem 1.5rem;
   background: #210f0aca;
@@ -265,9 +273,6 @@ footer .brand { margin-right: auto; }
   }
 }
 
-@media (min-aspect-ratio: 15/8) {
-  .hero-art img { mask-image: linear-gradient(90deg, transparent, black 26%); }
-}
 @media (max-width: 960px) {
   .visit { grid-template-columns: 1fr 1fr; gap: 5rem 1rem; padding-block: 6rem; }
   .clock { grid-row: 1; grid-column: 1/-1; max-width: 26rem; }
@@ -277,14 +282,19 @@ footer .brand { margin-right: auto; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   nav a:not(:first-child), .order-link span { display: none; }
   .order-link::before { content: "Pedir"; }
-  .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 100svh; }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100svh;
+    background: radial-gradient(ellipse 80% 33% at 80% 70%, #8e350d, transparent), #200c06;
+  }
   .headline { padding: calc(var(--nav-height) + 2rem) 0 0; }
   h1 { font-size: min(16vw, 10svh); }
   .headline .mono { font-size: .8125rem; }
   .tagline { margin: 1.7rem 0 .4rem; max-width: 27ch; font-size: .94rem; }
   .hero-art { position: relative; order: 1; margin: -2rem calc(-1 * var(--gutter)) 0; flex: 1; }
-  .hero-art img { width: 120%; max-width: none; margin-left: -20%; mask-image: linear-gradient(transparent, black 18%, black 92%, transparent); }
-  .hero-art::after { display: none; }
+  .hero-product { width: 96%; margin-right: -4%; }
   .details { position: static; order: 2; justify-content: space-between; margin-block: 1.5rem; font-size: clamp(.75rem, 2.9vw, .875rem); }
   .details > * { padding: 0; border: 0; }
   .intro { flex-direction: column; align-items: start; gap: 1rem; margin-block: 1.5rem; }
@@ -301,7 +311,7 @@ footer .brand { margin-right: auto; }
 }
 @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
   .hero-art { margin-top: -19vw; }
-  .hero-art img { width: 96%; margin-left: auto; }
+  .hero-product { width: 77%; }
 }
 @media (max-width: 440px) {
   .order-link { gap: .35rem; }
