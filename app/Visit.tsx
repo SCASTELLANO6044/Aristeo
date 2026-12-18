@@ -65,7 +65,7 @@ function Clock() {
           <circle r="5" fill="var(--orange)" />
         </svg>
       )}
-      <span className="mono">
+      <span className="label">
         Hora canaria · <time>{time || "––:––"}</time>
       </span>
     </div>
@@ -88,7 +88,7 @@ export function Visit() {
       </div>
       <Clock />
       <div className="schedule">
-        <h3 className="mono">// Horario</h3>
+        <h3>// Horario</h3>
         <dl>
           {hours.map(({ days, time }) => (
             <div key={days}>

@@ -47,7 +47,7 @@ function Hero() {
             />
           </div>
           <a className="featured" href="#carta" aria-label="Ver la Clásica en la carta">
-            <span className="mono">
+            <span className="label">
               Nuestra clásica<strong>Flor de Guía</strong>Ver la carta
             </span>
           </a>
@@ -64,7 +64,7 @@ function Hero() {
           Ver la carta <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <div className="details mono">
+      <div className="details label">
         <a href="#visitanos">
           Abrimos todos
           <br />
@@ -110,7 +110,7 @@ export default function Home() {
         <Story />
         <Order />
       </main>
-      <footer className="inset mono">
+      <footer className="inset label">
         <Brand />
         <a href={instagram}>Instagram</a>
         <a href={whatsapp}>WhatsApp</a>

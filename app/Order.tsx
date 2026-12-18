@@ -87,7 +87,7 @@ export function Menu() {
             aria-haspopup="dialog"
           >
             <Image src={`/${cake.id}.webp`} alt="" width={500} height={500} />
-            <span className="mono">{cake.name}</span>
+            <span className="cake-name">{cake.name}</span>
             <span aria-hidden="true">+</span>
           </button>
         ))}

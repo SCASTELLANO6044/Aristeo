@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter";
+import localFont from "next/font/local";
+import "@fontsource-variable/roboto-slab";
 import "@fontsource/allura/latin-400.css";
 import "./globals.css";
+
+const display = localFont({
+  src: "./aristeo-display.woff2",
+  variable: "--font-display",
+  fallback: ["Georgia", "serif"],
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   title: "Aristeo · Tartas de queso artesanales en Las Palmas",
@@ -11,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={display.variable}>
       <body>{children}</body>
     </html>
   );
