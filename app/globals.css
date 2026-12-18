@@ -59,13 +59,13 @@ nav, .order-link, .brand { display: flex; align-items: center; }
 nav { gap: 2.1vw; }
 nav a, .order-link { padding-block: .9rem; }
 .order-link { gap: .75rem; justify-self: end; }
-.brand {
-  gap: .3em;
-  font: 500 clamp(1.6rem, 2.55vw, 3rem)/1 Georgia, serif;
-  letter-spacing: -.07em;
-  text-transform: uppercase;
+.brand-mark {
+  display: block;
+  width: calc(var(--nav-height) - 1rem);
+  aspect-ratio: 1;
+  background-color: currentColor;
+  mask: url("/aristeo.svg") center / contain no-repeat;
 }
-.brand svg { width: 1.28em; }
 .hero {
   position: relative;
   isolation: isolate;
@@ -304,7 +304,6 @@ footer .brand { margin-right: auto; }
   .hero-art img { width: 96%; margin-left: auto; }
 }
 @media (max-width: 440px) {
-  .brand { font-size: 1.35rem; }
   .order-link { gap: .35rem; }
   .cake .mono { font-size: .8125rem; }
   .cake { padding: .55rem; }

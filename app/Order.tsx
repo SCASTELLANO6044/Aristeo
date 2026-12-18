@@ -17,7 +17,9 @@ function Receipt({ initialCake, onClose }: { initialCake: Cake; onClose?: () => 
           ×
         </button>
       )}
-      <h3>Aristeo · Obrador</h3>
+      <h3 aria-label="Aristeo · Obrador">
+        <span className="brand-mark" />
+      </h3>
       <Image key={cake.id} src={`/${cake.id}.webp`} alt={cake.name} width={280} height={280} />
       <p aria-live="polite">{cake.description}</p>
       <label>
