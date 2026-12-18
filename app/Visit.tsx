@@ -76,7 +76,6 @@ export function Visit() {
   return (
     <section className="visit inset" id="visitanos" aria-label="Visítanos">
       <div>
-        <h2 className="mono">// Visítanos</h2>
         <p>
           Calle Arena, 4<br />
           Triana, Las Palmas

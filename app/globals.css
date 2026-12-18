@@ -73,7 +73,7 @@ nav a, .order-link { padding-block: .9rem; }
   display: grid;
   align-items: center;
   min-height: max(42rem, 100svh);
-  background: radial-gradient(ellipse 52% 64% at 79% 46%, #a4410e, #552009 48%, transparent 90%), #200c06;
+  background: radial-gradient(ellipse 52% 64% at 71% 46%, #a4410e, #552009 48%, transparent 90%), #200c06;
   color: var(--cream);
 }
 .hero-art {
@@ -87,16 +87,27 @@ nav a, .order-link { padding-block: .9rem; }
 }
 .hero-product {
   position: relative;
-  width: min(60vw, 101svh);
-  margin-right: -.75vw;
+  width: min(58vw, 101svh);
+  margin-right: max(7vw, 36vw - 50.5svh);
   perspective: 1200px;
 }
 .hero-cutout {
+  position: relative;
   width: 125%;
   margin-left: -25%;
   transform-origin: 60% 50%;
   pointer-events: none;
   filter: drop-shadow(-1.2vw 2.4vw 1.8vw rgb(12 3 0 / 60%));
+}
+@media (min-width: 761px) and (aspect-ratio > 1/1) {
+  .hero-cutout::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 106.25%;
+    background: url("/box-corner.svg") left center / contain no-repeat;
+    z-index: -1;
+  }
 }
 .hero-cutout img {
   width: 100%;
@@ -132,7 +143,7 @@ h1 em {
 .tagline {
   text-wrap: balance;
   margin: clamp(2.4rem, 5.5vh, 5rem) 0 1.35rem;
-  max-width: 29ch;
+  max-width: min(29ch, 27vw);
   font-size: clamp(1rem, 1.12vw, 1.4rem);
   line-height: 1.22;
   font-weight: 550;

@@ -66,7 +66,6 @@ export function Menu() {
 
   return (
     <section className="menu inset" id="carta" aria-labelledby="menu-title">
-      <p className="mono">// La carta</p>
       <div className="intro">
         <h2 id="menu-title" data-reveal>
           Nuestras

@@ -54,7 +54,6 @@ function Hero() {
         </div>
       </div>
       <div className="headline">
-        <p className="mono">// Obrador en Triana</p>
         <h1>
           Tartas
           <br />
@@ -87,7 +86,6 @@ function Hero() {
 function Story() {
   return (
     <section className="story inset" id="obrador" aria-labelledby="story-title">
-      <p className="mono">// El obrador</p>
       <h2 id="story-title" data-reveal>
         De la cocina de casa
         <br />a la calle Arena.
