@@ -1,0 +1,102 @@
+.order {
+  display: grid;
+  position: relative;
+  min-height: 100svh;
+  place-items: center;
+  background: linear-gradient(#1b100963, #1b100936), url("/mesa.webp") center / cover;
+  padding-block: 9rem 5rem;
+}
+.order h2:not(.mono) {
+  position: absolute;
+  top: 9rem;
+  left: var(--gutter);
+  color: var(--cream);
+  font-size: 4.5vw;
+  text-shadow: 0 2px 20px #0006;
+}
+.printer { position: relative; width: min(23rem, 100%); }
+.printer::before, .printer::after { content: ""; position: absolute; }
+.printer::before {
+  inset: -2rem -6% auto;
+  height: 3.75rem;
+  background: linear-gradient(#ccc5bc, #918883 60%, #514843);
+  border-radius: .65rem;
+  box-shadow: inset 0 2px 2px #fffa, 0 12px 20px #0006;
+}
+.printer::after {
+  inset: -.45rem -2% auto;
+  height: .75rem;
+  background: #140f0b;
+  border-radius: .3rem;
+}
+.paper { position: relative; z-index: 1; overflow: hidden; }
+.receipt {
+  position: relative;
+  background: #fffbf3;
+  color: var(--ink);
+  padding: 2rem 1.5rem 1.3rem;
+  text-align: center;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5px) no-repeat,
+    conic-gradient(from 135deg at top, #000 90deg, transparent 0) bottom / 10px 6px repeat-x;
+}
+.receipt h3, .receipt label, .receipt small {
+  text-transform: uppercase;
+  font: 500 .875rem/1.3 var(--mono);
+}
+.receipt h3 { letter-spacing: .12em; font-weight: bold; border-bottom: 1px dashed; padding-bottom: .85rem; }
+.receipt img { width: min(54%, 21svh); margin: 1rem auto; animation: rise .4s ease-out; }
+.receipt p { line-height: 1.3; min-height: 3.9em; text-wrap: balance; }
+.receipt label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed;
+  position: relative;
+}
+.receipt label::after {
+  content: "";
+  position: absolute;
+  right: .4rem;
+  width: 7px;
+  height: 7px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+.receipt select {
+  font: 550 1rem/1.2 "Inter Variable", sans-serif;
+  appearance: none;
+  background: transparent;
+  text-align: right;
+  padding: .8rem 1.65rem .8rem 0;
+  border: none;
+}
+.confirm { padding-block: 1rem; border-top: 1px dashed; }
+.confirm span { display: block; font-size: .875rem; text-wrap: balance; }
+.confirm a {
+  display: block;
+  background: var(--ink);
+  color: var(--cream);
+  margin-top: .9rem;
+  padding: .9rem .25rem;
+  font-weight: 600;
+  transition: background .2s;
+}
+.confirm a:hover { background: #b7410c; }
+.barcode {
+  height: 2.4rem;
+  margin-bottom: .45rem;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px,
+    transparent 5px 7px, currentColor 7px 11px, transparent 11px 12px, currentColor 12px 14px, transparent 14px 18px,
+    currentColor 18px 19px, transparent 19px 21px, currentColor 21px 24px, transparent 24px 25px);
+}
+dialog { padding: 0; border: 0; width: min(23rem, 94vw); background: transparent; }
+dialog[open] { animation: rise .3s ease-out; }
+dialog::backdrop { background: #170800b8; backdrop-filter: blur(7px); }
+body:has(dialog[open]) { overflow: hidden; }
+.close { position: absolute; top: .25rem; right: .25rem; width: 2.75rem; height: 2.75rem; font-size: 1.65rem; }
+@media (max-width: 960px) {
+  .order { gap: 4rem; padding: 7rem 7vw 4rem; }
+  .order h2:not(.mono) { position: static; justify-self: start; font-size: 11vw; }
+}
