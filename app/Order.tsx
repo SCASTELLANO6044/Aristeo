@@ -68,9 +68,7 @@ export function Menu() {
     <section className="menu inset" id="carta" aria-labelledby="menu-title">
       <div className="intro">
         <h2 id="menu-title" data-reveal>
-          Nuestras
-          <br />
-          tartas
+          Nuestras tartas
         </h2>
         <p>
           Por porciones o enteras.
