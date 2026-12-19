@@ -273,15 +273,28 @@ dd { font-variant-numeric: tabular-nums; }
   position: relative;
   overflow: hidden;
   color: var(--cream);
-  background: radial-gradient(ellipse at 38% 65%, #652c13, #1d0d08 65%);
-  padding-block: max(8rem, 11vw) 9vw;
+  background: radial-gradient(ellipse at 26% 55%, #652c13, #1d0d08 65%);
+  min-height: 100svh;
+  padding-block: calc(var(--nav-height) + 2rem) 2rem;
   display: grid;
-  grid-template-columns: 58% 1fr;
-  align-items: center;
+  grid-template-columns: 46% 1fr;
+  align-content: center;
+  gap: 4svh 4%;
 }
-.story h2 { grid-column: 1/-1; margin-bottom: .6em; font-size: 7.5vw; }
-.story img { width: 72%; justify-self: center; filter: drop-shadow(0 26px 26px #16070080); }
-.story-copy { font-size: clamp(1.25rem, 2vw, 3rem); max-width: 24ch; letter-spacing: -.035em; line-height: 1.22; }
+.story h2 { align-self: end; font-size: min(5.15vw, 11svh); }
+.story img {
+  grid-area: 1 / 1 / 3;
+  place-self: center;
+  width: min(96%, 70svh);
+  filter: drop-shadow(0 26px 26px #16070080);
+}
+.story-copy {
+  max-width: 34ch;
+  text-wrap: balance;
+  font-size: clamp(1.25rem, min(1.75vw, 3.8svh), 3rem);
+  letter-spacing: -.035em;
+  line-height: 1.3;
+}
 footer {
   display: flex;
   align-items: center;
@@ -334,9 +347,9 @@ footer .brand { margin-right: auto; }
   .visit { grid-template-columns: 1fr; gap: 2.5rem; }
   .clock { margin-bottom: 2rem; }
   .schedule { justify-self: stretch; }
-  .story { grid-template-columns: 1fr; padding-block: 7rem 4rem; gap: 1.5rem; }
+  .story { grid-template-columns: 1fr; gap: 1.5rem; }
   .story h2 { font-size: 10vw; }
-  .story-copy { max-width: 34ch; }
+  .story img { grid-area: auto; width: min(72%, 38svh); }
   footer { flex-wrap: wrap; justify-content: space-between; padding-block: 2.5rem; }
   footer .brand { width: 100%; margin-bottom: 1.5rem; }
 }
