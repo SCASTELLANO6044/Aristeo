@@ -74,7 +74,7 @@
   border: none;
 }
 .confirm { padding-block: 1rem; border-top: 1px dashed; }
-.confirm span { display: block; font-size: .875rem; text-wrap: balance; }
+.confirm output { font-weight: 600; font-variant-numeric: tabular-nums; }
 .confirm a {
   display: block;
   background: var(--ink);
@@ -84,7 +84,7 @@
   font-weight: 600;
   transition: background .2s;
 }
-.confirm a:hover { background: #b7410c; }
+.confirm a:hover { background: #aa380b; color: var(--cream); }
 .barcode {
   height: 2.4rem;
   margin-bottom: .45rem;
@@ -97,6 +97,51 @@ dialog[open] { animation: rise .3s ease-out; }
 dialog::backdrop { background: #170800b8; backdrop-filter: blur(7px); }
 body:has(dialog[open]) { overflow: hidden; }
 .close { position: absolute; top: .25rem; right: .25rem; width: 2.75rem; height: 2.75rem; font-size: 1.65rem; }
+.receipt .cake-name { display: block; margin-block: 2rem; font-size: 2.75rem; }
+.receipt sup { font: 1rem Georgia, serif; vertical-align: top; }
+.price-list {
+  width: min(46rem, 96vw);
+  max-width: 96vw;
+  max-height: 94svh;
+  color: var(--ink);
+  background: var(--cream);
+  overscroll-behavior: contain;
+}
+.price-list > div { padding: 0 clamp(.625rem, 3vw, 2rem) 1rem; }
+.price-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--cream);
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+}
+.price-heading h3 { font-size: clamp(2.25rem, 7vw, 3rem); }
+.price-heading .close { top: .875rem; right: -.5rem; }
+.price-list p { margin-bottom: .75rem; font-size: .9375rem; }
+.price-list table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.price-list th, .price-list td { padding: 0; border-bottom: 1px dashed #42220e50; }
+.price-list th:first-child { text-align: left; }
+.price-list thead th {
+  position: sticky;
+  top: 4.5rem;
+  background: var(--cream);
+  color: #aa380b;
+  border-bottom: 1px solid;
+  padding-block: .6rem;
+  font-size: .875rem;
+}
+.price-list tbody th { font-weight: 500; }
+.price-list td button { width: 100%; min-height: 2.75rem; white-space: nowrap; }
+.price-list tr:focus-within, .price-list tbody tr:hover { background: #ffddba; }
+.price-list td button:is(:hover, :focus-visible) { color: var(--cream); background: #aa380b; }
+@media (max-width: 540px) {
+  .price-list table { font-size: .875rem; table-layout: fixed; }
+  .price-list th:first-child { width: 30%; }
+  .price-list thead th { font-size: .8125rem; }
+  .price-list thead span { display: block; white-space: nowrap; font-weight: 500; }
+}
 @media (max-width: 960px) {
   .order { gap: 4rem; padding: 7rem 7vw 4rem; }
   .order h2 { position: static; justify-self: start; font-size: 14vw; }

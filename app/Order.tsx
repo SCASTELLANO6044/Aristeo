@@ -2,13 +2,22 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { cakes, whatsapp, type Cake } from "./bakery";
+import { cakes, formats, whatsapp, type Cake } from "./bakery";
 
-function Receipt({ initialCake, onClose }: { initialCake: Cake; onClose?: () => void }) {
+const euros = new Intl.NumberFormat("es-ES", {
+  style: "currency",
+  currency: "EUR",
+  minimumFractionDigits: 0,
+});
+
+type Selection = { cake: Cake; size: number };
+
+function Receipt({ cake: initialCake, size: initialSize, onClose }: Selection & { onClose?: () => void }) {
   const [cake, setCake] = useState(initialCake);
-  const [size, setSize] = useState("Porción");
-  const item = size === "Porción" ? "una porción" : "una tarta entera";
-  const message = `¡Hola, Aristeo! Quería encargar ${item} para recoger en Triana. Sabor: ${cake.name}. ¿Me confirman el precio y la disponibilidad?`;
+  const [size, setSize] = useState(initialSize);
+  const price = euros.format(cake.prices[size]);
+  const item = size === 0 ? "una porción" : `una tarta ${formats[size].label}`;
+  const message = `¡Hola, Aristeo! Quería encargar ${item} de ${cake.name} (${price}) para recoger en Triana. ¿Me confirman la disponibilidad?`;
 
   return (
     <div className="receipt">
@@ -20,8 +29,15 @@ function Receipt({ initialCake, onClose }: { initialCake: Cake; onClose?: () => 
       <h3 aria-label="Aristeo · Obrador">
         <span className="brand-mark" />
       </h3>
-      <Image key={cake.id} src={`/${cake.id}.webp`} alt={cake.name} width={280} height={280} />
-      <p aria-live="polite">{cake.description}</p>
+      {cake.image ? (
+        <Image key={cake.id} src={cake.image} alt={cake.name} width={280} height={280} />
+      ) : (
+        <strong className="cake-name">
+          {cake.name.replace("®", "")}
+          {cake.name.endsWith("®") && <sup>®</sup>}
+        </strong>
+      )}
+      {cake.description && <p aria-live="polite">{cake.description}</p>}
       <label>
         Sabor
         <select value={cake.id} onChange={(event) => setCake(cakes[event.target.selectedIndex])}>
@@ -34,13 +50,12 @@ function Receipt({ initialCake, onClose }: { initialCake: Cake; onClose?: () => 
       </label>
       <label>
         Formato
-        <select value={size} onChange={(event) => setSize(event.target.value)}>
-          <option>Porción</option>
-          <option>Tarta entera</option>
+        <select value={formats[size].label} onChange={(event) => setSize(event.target.selectedIndex)}>
+          {formats.map(({ label }) => <option key={label}>{label}</option>)}
         </select>
       </label>
       <div className="confirm">
-        <span>Confirma precio y disponibilidad con el obrador.</span>
+        <output>Total: {price}</output>
         <a
           href={`${whatsapp}?text=${encodeURIComponent(message)}`}
           target="_blank"
@@ -55,12 +70,72 @@ function Receipt({ initialCake, onClose }: { initialCake: Cake; onClose?: () => 
   );
 }
 
+function PriceList({ onSelect }: { onSelect: (selection: Selection) => void }) {
+  const prices = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
+      <button className="link" aria-haspopup="dialog" onClick={() => prices.current?.showModal()}>
+        Ver los {cakes.length} sabores y precios
+      </button>
+      <dialog
+        className="price-list"
+        ref={prices}
+        aria-labelledby="prices-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) prices.current?.close();
+        }}
+      >
+        <div>
+          <div className="price-heading">
+            <h3 id="prices-title">Carta completa</h3>
+            <button className="close" aria-label="Cerrar carta" onClick={() => prices.current?.close()}>
+              ×
+            </button>
+          </div>
+          <p>Elige un precio para hacer tu pedido.</p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Sabor</th>
+                {formats.map(({ name, diameter }) => (
+                  <th scope="col" key={name}>
+                    {name}{diameter && <> <span>({diameter} cm)</span></>}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {cakes.map((cake) => (
+                <tr key={cake.id}>
+                  <th scope="row">{cake.name}</th>
+                  {cake.prices.map((price, size) => (
+                    <td key={formats[size].name}>
+                      <button
+                        aria-label={`${cake.name}, ${formats[size].label}, ${euros.format(price)}`}
+                        aria-haspopup="dialog"
+                        onClick={() => onSelect({ cake, size })}
+                      >
+                        {euros.format(price)}
+                      </button>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </dialog>
+    </>
+  );
+}
+
 export function Menu() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [cake, setCake] = useState<Cake | null>(null);
+  const [selection, setSelection] = useState<Selection | null>(null);
 
-  function chooseCake(selection: Cake) {
-    setCake(selection);
+  function chooseCake(selection: Selection) {
+    setSelection(selection);
     dialog.current?.showModal();
   }
 
@@ -70,21 +145,20 @@ export function Menu() {
         <h2 id="menu-title" data-reveal>
           Nuestras tartas
         </h2>
-        <p>
-          Por porciones o enteras.
-          <br />
-          Elige tu favorita.
-        </p>
+        <div>
+          <p>Por porciones o enteras.</p>
+          <PriceList onSelect={chooseCake} />
+        </div>
       </div>
       <div className="grid">
-        {cakes.map((cake) => (
+        {cakes.map((cake) => cake.image && (
           <button
             key={cake.id}
             className="cake"
-            onClick={() => chooseCake(cake)}
+            onClick={() => chooseCake({ cake, size: 0 })}
             aria-haspopup="dialog"
           >
-            <Image src={`/${cake.id}.webp`} alt="" width={500} height={500} />
+            <Image src={cake.image} alt="" width={500} height={500} />
             <span className="cake-name">{cake.name}</span>
             <span aria-hidden="true">+</span>
           </button>
@@ -93,12 +167,12 @@ export function Menu() {
       <dialog
         ref={dialog}
         aria-label="Encargar una tarta"
-        onClose={() => setCake(null)}
+        onClose={() => setSelection(null)}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
       >
-        {cake && <Receipt initialCake={cake} onClose={() => dialog.current?.close()} />}
+        {selection && <Receipt {...selection} onClose={() => dialog.current?.close()} />}
       </dialog>
     </section>
   );
@@ -114,7 +188,7 @@ export function Order() {
       </h2>
       <div className="printer">
         <div className="paper">
-          <Receipt initialCake={cakes[0]} />
+          <Receipt cake={cakes[0]} size={0} />
         </div>
       </div>
     </section>
