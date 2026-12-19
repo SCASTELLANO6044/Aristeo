@@ -241,33 +241,35 @@ h2 { font-size: clamp(3.5rem, min(8.5vw, 17svh), 12rem); }
 .visit {
   display: grid;
   grid-template-columns: 1fr 42% 1fr;
+  align-content: center;
   align-items: center;
-  padding-block: 10vw;
+  min-height: calc(100svh - var(--nav-height));
+  padding-block: 3svh;
   scroll-margin-top: var(--nav-height);
 }
 .visit p {
-  margin: 1.5rem 0 1rem;
+  margin-bottom: .5rem;
   font-size: clamp(1.3rem, 2.1vw, 3.2rem);
   line-height: 1.1;
   letter-spacing: -.05em;
   font-weight: 600;
 }
-.schedule { justify-self: end; }
-.schedule h3 { font-size: clamp(2rem, 3vw, 4rem); }
-dl { margin-top: 1.5rem; }
-dl div { display: flex; justify-content: space-between; gap: 2vw; padding: .5em 0; }
-dd { font-variant-numeric: tabular-nums; }
+.schedule { justify-self: end; font-size: clamp(1rem, 1.25vw, 1.75rem); }
+.schedule h3 { font-size: clamp(2.5rem, 3.5vw, 5rem); }
+.schedule dl { margin-top: .75em; }
+.schedule dl div { display: flex; justify-content: space-between; gap: 2vw; padding-block: .35em; }
+.schedule dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .clock {
   position: relative;
-  width: 92%;
-  margin: 0 auto;
+  width: min(92%, 65svh);
+  margin: 0 auto 3rem;
   aspect-ratio: 1;
   background: #fffbf2;
   border-radius: 50%;
 }
 .clock svg { position: absolute; inset: 0; width: 100%; fill: currentColor; }
 .clock img { position: absolute; width: 52%; top: 24%; left: 24%; filter: drop-shadow(0 10px 8px #72360933); }
-.clock span { position: absolute; top: 105%; width: 100%; text-align: center; }
+.clock span { position: absolute; top: calc(100% + 1.25rem); width: 100%; text-align: center; }
 
 .story {
   position: relative;
@@ -319,8 +321,8 @@ footer .brand { margin-right: auto; }
 }
 
 @media (max-width: 960px) {
-  .visit { grid-template-columns: 1fr 1fr; gap: 5rem 1rem; padding-block: 6rem; }
-  .clock { grid-row: 1; grid-column: 1/-1; max-width: 26rem; }
+  .visit { grid-template-columns: 1fr 1fr; gap: 3svh 1rem; }
+  .clock { grid-row: 1; grid-column: 1/-1; max-width: min(44svh, 26rem); }
   .grid { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
   .cake { padding: .8rem; }
   .cake-name { font-size: clamp(1.125rem, 5vw, 2.5rem); }
@@ -344,9 +346,6 @@ footer .brand { margin-right: auto; }
   .details > * { padding: 0; border: 0; }
   .intro { flex-direction: column; align-items: start; gap: 1rem; margin-bottom: 1.5rem; }
   h2 { font-size: 16.5vw; }
-  .visit { grid-template-columns: 1fr; gap: 2.5rem; }
-  .clock { margin-bottom: 2rem; }
-  .schedule { justify-self: stretch; }
   .story { grid-template-columns: 1fr; gap: 1.5rem; }
   .story h2 { font-size: 10vw; }
   .story img { grid-area: auto; width: min(72%, 38svh); }
@@ -356,6 +355,11 @@ footer .brand { margin-right: auto; }
 @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
   .hero-art { margin-top: -19vw; }
   .hero-product { width: 77%; }
+}
+@media (max-width: 600px) {
+  .visit { grid-template-columns: 1fr; }
+  .clock { max-width: clamp(11rem, 100svh - 29rem, 33svh); }
+  .schedule { justify-self: stretch; }
 }
 @media (max-width: 440px) {
   .order-link { gap: .35rem; }
