@@ -94,12 +94,21 @@ export function Motion() {
           scrollTrigger: { trigger: ".story", start: "top bottom", end: "bottom top", scrub: 0.5 },
         },
       );
-      gsap.from(".paper .receipt", {
-        yPercent: -100,
-        duration: 1.15,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".printer", start: "top 85%", once: true },
-      });
+
+      gsap.fromTo(
+        ".order .receipt",
+        { "--paper-offset": "-100%" },
+        {
+          "--paper-offset": "0%",
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".order .printer",
+            start: "top 88%",
+            end: "top 38%",
+            scrub: 0.25,
+          },
+        },
+      );
     });
 
     return () => {

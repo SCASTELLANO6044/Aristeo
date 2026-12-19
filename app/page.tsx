@@ -60,9 +60,6 @@ function Hero() {
           de queso <em>artesanales</em>
         </h1>
         <p className="tagline">Quesos de Gran Canaria, base de galleta y un centro cremoso.</p>
-        <a className="link" href="#carta">
-          Ver la carta <span aria-hidden="true">↗</span>
-        </a>
       </div>
       <div className="details label">
         <a href="#visitanos">
@@ -90,7 +87,7 @@ function Story() {
         De la cocina de casa
         <br />a la calle Arena.
       </h2>
-      <Image src="/canaria.webp" width={627} height={627} alt="Tarta Canaria con queso curado" />
+      <Image src="/obrador-canaria.webp" width={1254} height={1254} alt="Tarta Canaria con queso curado" />
       <p className="story-copy">
         Somos Carlos y Patricia. Empezamos haciendo tartas de queso en casa. Hoy las horneamos en
         Triana, con quesos de la isla como el Flor de Guía y el curado de Pajonales.

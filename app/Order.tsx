@@ -12,60 +12,105 @@ const euros = new Intl.NumberFormat("es-ES", {
 
 type Selection = { cake: Cake; size: number };
 
-function Receipt({ cake: initialCake, size: initialSize, onClose }: Selection & { onClose?: () => void }) {
+type PrinterProps = Selection & { onClose?: () => void };
+
+function OrderPrinter({ cake: initialCake, size: initialSize, onClose }: PrinterProps) {
   const [cake, setCake] = useState(initialCake);
   const [size, setSize] = useState(initialSize);
+  const [prepared, setPrepared] = useState(false);
+  const printer = useRef<HTMLDivElement>(null);
+  const format = formats[size].label;
   const price = euros.format(cake.prices[size]);
-  const item = size === 0 ? "una porción" : `una tarta ${formats[size].label}`;
+  const item = size === 0 ? "una porción" : `una tarta ${format}`;
   const message = `¡Hola, Aristeo! Quería encargar ${item} de ${cake.name} (${price}) para recoger en Triana. ¿Me confirman la disponibilidad?`;
 
+  function showTicket(ready: boolean) {
+    setPrepared(ready);
+    printer.current?.focus({ preventScroll: true });
+    printer.current?.scrollIntoView({ block: "nearest" });
+  }
+
   return (
-    <div className="receipt">
-      {onClose && (
-        <button className="close" onClick={onClose} aria-label="Cerrar">
-          ×
-        </button>
-      )}
-      <h3 aria-label="Aristeo · Obrador">
-        <span className="brand-mark" />
-      </h3>
-      {cake.image ? (
-        <Image key={cake.id} src={cake.image} alt={cake.name} width={280} height={280} />
-      ) : (
-        <strong className="cake-name">
-          {cake.name.replace("®", "")}
-          {cake.name.endsWith("®") && <sup>®</sup>}
-        </strong>
-      )}
-      {cake.description && <p aria-live="polite">{cake.description}</p>}
-      <label>
-        Sabor
-        <select value={cake.id} onChange={(event) => setCake(cakes[event.target.selectedIndex])}>
-          {cakes.map(({ id, name }) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Formato
-        <select value={formats[size].label} onChange={(event) => setSize(event.target.selectedIndex)}>
-          {formats.map(({ label }) => <option key={label}>{label}</option>)}
-        </select>
-      </label>
-      <div className="confirm">
-        <output>Total: {price}</output>
-        <a
-          href={`${whatsapp}?text=${encodeURIComponent(message)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Pedir por WhatsApp
-        </a>
+    <div className="printer" ref={printer} tabIndex={-1} data-prepared={prepared}>
+      <div className="printer-head">
+        <span role="status">{prepared ? "Resumen del pedido" : "Su pedido"}</span>
+        {onClose && (
+          <button className="close" onClick={onClose} aria-label="Cerrar">
+            ×
+          </button>
+        )}
       </div>
-      <div className="barcode" aria-hidden="true" />
-      <small>Calle Arena, 4 · Triana</small>
+      <div className="paper">
+        <form
+          className="receipt"
+          onFocus={(event) => {
+            for (const animation of event.currentTarget.getAnimations()) animation.finish();
+          }}
+          onSubmit={(event) => {
+            event.preventDefault();
+            showTicket(true);
+          }}
+        >
+          <h3 aria-label="Aristeo · Obrador">
+            <span className="brand-mark" />
+          </h3>
+          {cake.image ? (
+            <Image key={cake.id} src={cake.image} alt={cake.name} width={280} height={280} />
+          ) : (
+            <strong className="cake-name">
+              {cake.name.replace("®", "")}
+              {cake.name.endsWith("®") && <sup>®</sup>}
+            </strong>
+          )}
+          {prepared ? (
+            <>
+              <p className="ticket-stamp">Para recoger</p>
+              <div className="ticket-row">Sabor <strong>{cake.name}</strong></div>
+              <div className="ticket-row">Formato <strong>{format}</strong></div>
+            </>
+          ) : (
+            <>
+              {cake.description && <p aria-live="polite">{cake.description}</p>}
+              <label className="ticket-row">
+                Sabor
+                <select value={cake.id} onChange={(event) => setCake(cakes[event.target.selectedIndex])}>
+                  {cakes.map(({ id, name }) => (
+                    <option key={id} value={id}>{name}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="ticket-row">
+                Formato
+                <select value={format} onChange={(event) => setSize(event.target.selectedIndex)}>
+                  {formats.map(({ label }) => <option key={label}>{label}</option>)}
+                </select>
+              </label>
+            </>
+          )}
+          <div className="confirm">
+            <output>Total: {price}</output>
+            {prepared ? (
+              <>
+                <button type="button" className="edit-order" onClick={() => showTicket(false)}>
+                  Editar
+                </button>
+                <a
+                  className="order-action"
+                  href={`${whatsapp}?text=${encodeURIComponent(message)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pedir por WhatsApp
+                </a>
+              </>
+            ) : (
+              <button type="submit" className="order-action">Preparar pedido</button>
+            )}
+          </div>
+          <div className="barcode" aria-hidden="true" />
+          <small>Calle Arena, 4 · Triana</small>
+        </form>
+      </div>
     </div>
   );
 }
@@ -172,7 +217,7 @@ export function Menu() {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
       >
-        {selection && <Receipt {...selection} onClose={() => dialog.current?.close()} />}
+        {selection && <OrderPrinter {...selection} onClose={() => dialog.current?.close()} />}
       </dialog>
     </section>
   );
@@ -186,11 +231,7 @@ export function Order() {
         <br />
         pedido
       </h2>
-      <div className="printer">
-        <div className="paper">
-          <Receipt cake={cakes[0]} size={0} />
-        </div>
-      </div>
+      <OrderPrinter cake={cakes[0]} size={0} />
     </section>
   );
 }
