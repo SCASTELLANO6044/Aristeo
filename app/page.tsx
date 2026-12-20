@@ -55,9 +55,7 @@ function Hero() {
       </div>
       <div className="headline">
         <h1>
-          Tartas
-          <br />
-          de queso <em>artesanales</em>
+          Tartas de <span>queso</span> artesanales
         </h1>
         <p className="tagline">Quesos de Gran Canaria, base de galleta y un centro cremoso.</p>
       </div>

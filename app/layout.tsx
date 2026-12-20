@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@fontsource-variable/roboto-slab";
-import "@fontsource/allura/latin-400.css";
 import "./globals.css";
 
 const display = localFont({
