@@ -3,6 +3,7 @@ import { Brand } from "./Brand";
 import { Menu, Order } from "./Order";
 import { Visit } from "./Visit";
 import { Motion } from "./Motion";
+import { Unboxing } from "./unboxing/Unboxing";
 import { directions, instagram, whatsapp } from "./bakery";
 
 function Header() {
@@ -80,16 +81,19 @@ function Hero() {
 
 function Story() {
   return (
-    <section className="story inset" id="obrador" aria-labelledby="story-title">
-      <h2 id="story-title" data-reveal>
-        De la cocina de casa
-        <br />a la calle Arena.
-      </h2>
-      <Image src="/obrador-canaria.webp" width={1254} height={1254} alt="Tarta Canaria con queso curado" />
-      <p className="story-copy">
-        Somos Carlos y Patricia. Empezamos haciendo tartas de queso en casa. Hoy las horneamos en
-        Triana, con quesos de la isla como el Flor de Guía y el curado de Pajonales.
-      </p>
+    <section className="unboxing" aria-labelledby="story-title">
+      <div id="obrador" />
+      <div className="story inset">
+        <Image src="/obrador-canaria.webp" width={1254} height={1254} alt="Tarta Canaria con queso curado" />
+        <h2 id="story-title">
+          De la cocina de casa
+          <br />a la calle Arena.
+        </h2>
+        <p className="story-copy">
+          Somos Carlos y Patricia. Empezamos haciendo tartas de queso en casa. Hoy las horneamos en
+          Triana, con quesos de la isla como el Flor de Guía y el curado de Pajonales.
+        </p>
+      </div>
     </section>
   );
 }
@@ -101,8 +105,10 @@ export default function Home() {
       <main>
         <Hero />
         <Menu />
-        <Visit />
-        <Story />
+        <Unboxing>
+          <Visit />
+          <Story />
+        </Unboxing>
         <Order />
       </main>
       <footer className="inset label">

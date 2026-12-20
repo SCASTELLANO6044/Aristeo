@@ -76,26 +76,6 @@ export function Motion() {
       });
 
       gsap.fromTo(
-        ".clock img",
-        { rotation: -32 },
-        {
-          rotation: 28,
-          ease: "none",
-          scrollTrigger: { trigger: ".clock", start: "top bottom", end: "bottom top", scrub: 0.5 },
-        },
-      );
-      gsap.fromTo(
-        ".story img",
-        { yPercent: 22, rotation: 24 },
-        {
-          yPercent: -14,
-          rotation: -12,
-          ease: "none",
-          scrollTrigger: { trigger: ".story", start: "top bottom", end: "bottom top", scrub: 0.5 },
-        },
-      );
-
-      gsap.fromTo(
         ".order .receipt",
         { "--paper-offset": "-100%" },
         {
