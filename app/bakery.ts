@@ -3,6 +3,12 @@ export const whatsapp = "https://wa.me/34617777214";
 export const directions =
   "https://www.google.com/maps/search/?api=1&query=Aristeo+Obrador+Calle+Arena+4+Las+Palmas+de+Gran+Canaria";
 
+export const euros = new Intl.NumberFormat("es-ES", {
+  style: "currency",
+  currency: "EUR",
+  minimumFractionDigits: 0,
+});
+
 export const formats = [
   { name: "Porción" },
   { name: "S", diameter: 13 },

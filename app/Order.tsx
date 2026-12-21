@@ -2,13 +2,8 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { cakes, formats, whatsapp, type Cake } from "./bakery";
-
-const euros = new Intl.NumberFormat("es-ES", {
-  style: "currency",
-  currency: "EUR",
-  minimumFractionDigits: 0,
-});
+import { cakes, euros, formats, whatsapp, type Cake } from "./bakery";
+import { Gallery } from "./carta/Gallery";
 
 type Selection = { cake: Cake; size: number };
 
@@ -185,30 +180,10 @@ export function Menu() {
   }
 
   return (
-    <section className="menu inset" id="carta" aria-labelledby="menu-title">
-      <div className="intro">
-        <h2 id="menu-title" data-reveal>
-          Nuestras tartas
-        </h2>
-        <div>
-          <p>Por porciones o enteras.</p>
-          <PriceList onSelect={chooseCake} />
-        </div>
-      </div>
-      <div className="grid">
-        {cakes.map((cake) => cake.image && (
-          <button
-            key={cake.id}
-            className="cake"
-            onClick={() => chooseCake({ cake, size: 0 })}
-            aria-haspopup="dialog"
-          >
-            <Image src={cake.image} alt="" width={500} height={500} />
-            <span className="cake-name">{cake.name}</span>
-            <span aria-hidden="true">+</span>
-          </button>
-        ))}
-      </div>
+    <section className="menu" id="carta" aria-labelledby="menu-title">
+      <Gallery onSelect={chooseCake}>
+        <PriceList onSelect={chooseCake} />
+      </Gallery>
       <dialog
         ref={dialog}
         aria-label="Encargar una tarta"

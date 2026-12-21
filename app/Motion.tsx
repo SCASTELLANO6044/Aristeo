@@ -107,7 +107,7 @@ export function Motion() {
         scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-reveal], .cake").forEach((element) => {
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
           y: 38,
           opacity: 0,
