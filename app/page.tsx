@@ -102,21 +102,25 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
-        <Hero />
-        <Menu />
-        <Unboxing>
-          <Visit />
-          <Story />
-        </Unboxing>
-        <Order />
-      </main>
-      <footer className="inset label">
-        <Brand />
-        <a href={instagram}>Instagram</a>
-        <a href={whatsapp}>WhatsApp</a>
-        <a href="#inicio">Volver arriba</a>
-      </footer>
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          <main>
+            <Hero />
+            <Menu />
+            <Unboxing>
+              <Visit />
+              <Story />
+            </Unboxing>
+            <Order />
+          </main>
+          <footer className="inset label">
+            <Brand />
+            <a href={instagram}>Instagram</a>
+            <a href={whatsapp}>WhatsApp</a>
+            <a href="#inicio">Volver arriba</a>
+          </footer>
+        </div>
+      </div>
       <Motion />
     </>
   );

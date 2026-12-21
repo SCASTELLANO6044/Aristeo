@@ -283,7 +283,7 @@ h2 { font-size: clamp(3.5rem, min(8.5vw, 17svh), 12rem); }
 }
 .visit-story[data-rendering] canvas { visibility: visible; }
 .visit-story[data-rendering] :is(.visit-box, .story img) { opacity: 0; }
-.unboxing { position: relative; }
+.unboxing { position: relative; background: #1d0d08; }
 .unboxing::after { content: ""; display: block; height: var(--travel, 0px); }
 #obrador { position: absolute; top: var(--travel, 0px); }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {

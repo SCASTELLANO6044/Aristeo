@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function Unboxing({ children }: { children: ReactNode }) {
@@ -17,7 +18,10 @@ export function Unboxing({ children }: { children: ReactNode }) {
     const media = gsap.matchMedia();
     const destination = track.querySelector<HTMLElement>("#obrador")!;
     const alignStory = () => requestAnimationFrame(() => {
-      if (track.isConnected) destination.scrollIntoView({ behavior: "instant" });
+      if (!track.isConnected) return;
+      const smoother = ScrollSmoother.get();
+      if (smoother) smoother.scrollTo(destination, false, "top top");
+      else destination.scrollIntoView({ behavior: "instant" });
     });
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -38,7 +42,7 @@ export function Unboxing({ children }: { children: ReactNode }) {
 
           const state = { progress: 0 };
           const draw = () => {
-            const active = state.progress > 0 && state.progress < 1;
+            const active = state.progress > 0.0005 && state.progress < 0.9995;
             wrapper.toggleAttribute("data-rendering", active);
             if (active) box.render(state.progress);
           };
@@ -53,7 +57,7 @@ export function Unboxing({ children }: { children: ReactNode }) {
               start: "top top",
               endTrigger: destination,
               end: "top top",
-              scrub: 0.32,
+              scrub: ScrollSmoother.get() ? true : 0.32,
               onRefresh: resize,
             },
           });
