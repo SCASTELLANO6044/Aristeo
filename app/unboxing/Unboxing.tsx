@@ -14,7 +14,8 @@ export function Unboxing({ children }: { children: ReactNode }) {
     const origin = wrapper.querySelector<HTMLElement>(".visit-box")!;
     const track = wrapper.querySelector<HTMLElement>(".unboxing")!;
     const image = track.querySelector("img")!;
-    const canvas = wrapper.querySelector("canvas")!;
+    const stage = wrapper.querySelector<HTMLElement>(".box-stage")!;
+    const canvas = stage.querySelector("canvas")!;
     const media = gsap.matchMedia();
     const destination = track.querySelector<HTMLElement>("#obrador")!;
     const alignStory = () => requestAnimationFrame(() => {
@@ -40,9 +41,12 @@ export function Unboxing({ children }: { children: ReactNode }) {
           if (cancelled) return box.dispose();
           scene = box;
 
+          const nativeScroll = !ScrollSmoother.get();
           const state = { progress: 0 };
           const draw = () => {
-            const active = state.progress > 0.0005 && state.progress < 0.9995;
+            // Native scrolling can pass the sticky point before the first scrub update.
+            // Keep the closed pose on the same sticky canvas through that transition.
+            const active = (nativeScroll || state.progress > 0.0005) && state.progress < 0.9995;
             wrapper.toggleAttribute("data-rendering", active);
             if (active) box.render(state.progress);
           };
@@ -53,11 +57,11 @@ export function Unboxing({ children }: { children: ReactNode }) {
           };
           animation = gsap.timeline({
             scrollTrigger: {
-              trigger: wrapper,
+              trigger: stage,
               start: "top top",
               endTrigger: destination,
               end: "top top",
-              scrub: ScrollSmoother.get() ? true : 0.32,
+              scrub: nativeScroll ? 0.32 : true,
               onRefresh: resize,
             },
           });

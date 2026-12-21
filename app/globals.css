@@ -272,6 +272,11 @@ h2 { font-size: clamp(3.5rem, min(8.5vw, 17svh), 12rem); }
   z-index: 1;
   pointer-events: none;
 }
+@media (pointer: coarse) {
+  /* Let the full box scroll into view before it sticks, even in landscape. */
+  .visit-story { display: grid; grid-template-rows: auto auto; }
+  .box-stage { grid-row: 2 / 3; top: -100svh; }
+}
 .box-stage canvas {
   position: sticky;
   top: 0;

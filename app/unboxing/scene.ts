@@ -29,6 +29,8 @@ export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement
   const photo = new Texture(image);
   photo.colorSpace = SRGBColorSpace;
   photo.needsUpdate = true;
+  // Upload the photo before the first frame that lifts the lid.
+  renderer.initTexture(photo);
   const cake = new Mesh(new PlaneGeometry(), new MeshBasicMaterial({
     map: photo, transparent: true, alphaTest: 0.02,
   }));
@@ -45,7 +47,11 @@ export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement
     const width = canvas.clientWidth;
     height = canvas.clientHeight;
     const density = Math.min(window.devicePixelRatio, 2, 2048 / Math.max(width, height));
-    renderer.setSize(Math.round(width * density), Math.round(height * density), false);
+    const bufferWidth = Math.round(width * density);
+    const bufferHeight = Math.round(height * density);
+    if (canvas.width !== bufferWidth || canvas.height !== bufferHeight) {
+      renderer.setSize(bufferWidth, bufferHeight, false);
+    }
     camera.right = width / 2;
     camera.left = -width / 2;
     camera.top = height / 2;
@@ -55,7 +61,7 @@ export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement
     revealSize = Math.min(width * 0.65, height * 0.53);
     entrySize = source.width / 1.5;
     entryX = source.left + source.width / 2 - width / 2;
-    entryY = height / 2 - (source.top - origin.parentElement!.getBoundingClientRect().top + source.height / 2);
+    entryY = height / 2 - (source.top - canvas.parentElement!.getBoundingClientRect().top + source.height / 2);
     targetX = target.left + target.width / 2 - width / 2;
     targetY = height / 2 - (target.top - image.parentElement!.getBoundingClientRect().top + target.height / 2);
     targetSize = target.width;
