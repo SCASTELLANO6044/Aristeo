@@ -1,47 +1,63 @@
-import { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, type Texture } from "three";
+import {
+  Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Shape, ShapeGeometry, type Texture,
+} from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { foldedPaper, lidPrint, liner, orangeBoard, sliceShadow } from "./packaging";
+import { foldedPaper, frontPrint, lidPrint, liner, sidePrint, sliceShadow } from "./packaging";
 
-export function makeBox(logo: HTMLImageElement) {
+function frontFlap() {
+  // ShapeGeometry uses the shape coordinates as UVs. Cut the notch in the
+  // bottom edge of the unit square before scaling it to the flap dimensions.
+  const flap = new Shape();
+  flap.moveTo(0, 0);
+  flap.lineTo(0.455, 0);
+  flap.absellipse(0.5, 0, 0.045, 0.21, Math.PI, 0, true, 0);
+  flap.lineTo(1, 0);
+  flap.lineTo(1, 1);
+  flap.lineTo(0, 1);
+  flap.closePath();
+  return new ShapeGeometry(flap).translate(-0.5, -0.5, 0).scale(1.012, 0.214, 1);
+}
+
+export function makeBox() {
   const tray = new Group();
   const lid = new Group();
   const material = (map: Texture) => new MeshStandardMaterial({ map, roughness: 0.79 });
-  const orange = material(orangeBoard());
-  const print = material(lidPrint(logo));
+  const side = material(sidePrint());
+  const print = material(lidPrint());
   const inside = material(liner());
-  const edge = new MeshStandardMaterial({ color: "#ffbc73" });
+  const edge = new MeshStandardMaterial({ color: "#f7debd" });
   const board = material(foldedPaper());
 
-  const base = new Mesh(new RoundedBoxGeometry(1, 0.024, 1, 2, 0.007),
-    [orange, orange, inside, orange, orange, orange]);
-  base.position.y = -0.2;
+  const base = new Mesh(new RoundedBoxGeometry(1.012, 0.012, 1.018, 2, 0.004),
+    [edge, edge, inside, edge, edge, edge]);
+  base.position.y = -0.111;
   tray.add(base);
 
   const shadow = new MeshBasicMaterial({ map: sliceShadow(), transparent: true, depthWrite: false });
   const contact = new Mesh(new PlaneGeometry(0.97, 0.97), shadow);
   contact.rotation.x = -Math.PI / 2;
-  contact.position.y = -0.187;
+  contact.position.y = -0.104;
   tray.add(contact);
 
-  const cover = new Mesh(new RoundedBoxGeometry(1.05, 0.025, 1.05, 2, 0.009),
-    [orange, orange, print, board, orange, orange]);
-  cover.position.y = 0.221;
+  const cover = new Mesh(new RoundedBoxGeometry(1.012, 0.012, 1.014, 2, 0.004),
+    [edge, edge, print, board, edge, edge]);
+  cover.position.y = 0.111;
   lid.add(cover);
 
-  for (let side = 0; side < 4; side++) {
-    const angle = side * Math.PI / 2;
-    const wall = new Mesh(new RoundedBoxGeometry(side % 2 ? 0.964 : 1, 0.39, 0.018, 2, 0.004),
-      [orange, orange, edge, orange, orange, board]);
-    wall.rotation.y = angle;
-    wall.position.set(0.491 * Math.sin(angle), 0.005, 0.491 * Math.cos(angle));
-    tray.add(wall);
+  const front = new Mesh(frontFlap(), material(frontPrint()));
+  front.position.z = 0.506;
+  lid.add(front);
 
-    const lip = new Mesh(new RoundedBoxGeometry(side % 2 ? 1.014 : 1.05, 0.135, 0.018, 2, 0.004),
-      [orange, orange, orange, edge, orange, board]);
-    lip.rotation.y = angle;
-    lip.position.set(0.516 * Math.sin(angle), 0.142, 0.516 * Math.cos(angle));
-    lid.add(lip);
+  for (const sign of [-1, 1]) {
+    const wall = new Mesh(new RoundedBoxGeometry(1, 0.21, 0.012, 2, 0.004),
+      [edge, edge, edge, edge, side, board]);
+    wall.rotation.y = sign * Math.PI / 2;
+    wall.position.x = sign * 0.494;
+    tray.add(wall);
   }
+  const back = new Mesh(new RoundedBoxGeometry(0.976, 0.21, 0.012, 2, 0.004), board);
+  back.position.z = -0.494;
+  tray.add(back);
 
   return { tray, lid, inside, board, shadow };
 }

@@ -7,10 +7,8 @@ import { makeBox } from "./box";
 const { lerp, smoothstep } = MathUtils;
 
 export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement, image: HTMLImageElement) {
-  const logo = new Image();
-  logo.src = "/aristeo.svg";
   image.loading = "eager";
-  await Promise.all([image.decode(), logo.decode()]);
+  await image.decode();
 
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!context) throw new Error("WebGL 2 unavailable");
@@ -25,7 +23,7 @@ export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement
   scene.add(key, rim, new HemisphereLight(0xfffaff, 0xffc098, 1.65));
 
   const product = new Group();
-  const { tray, lid, inside, board, shadow } = makeBox(logo);
+  const { tray, lid, inside, board, shadow } = makeBox();
   const photo = new Texture(image);
   photo.colorSpace = SRGBColorSpace;
   photo.needsUpdate = true;
@@ -34,6 +32,9 @@ export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement
   const cake = new Mesh(new PlaneGeometry(), new MeshBasicMaterial({
     map: photo, transparent: true, alphaTest: 0.02,
   }));
+  // Keep the entire cutout in front of the shallow tray and behind the moving lid.
+  cake.position.z = 0.7;
+  cake.renderOrder = 1;
   product.add(tray, lid, cake);
   scene.add(product);
 
@@ -78,11 +79,10 @@ export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement
     product.position.x = lerp(entryX, 0, enter) + targetX * settle;
     product.position.y = lerp(y, targetY, settle);
 
-    const pitch = lerp(1.05, 0.82, enter);
-    const turn = lerp(-0.49, -0.26, enter);
+    const pitch = lerp(0.73, 0.92, enter);
+    const turn = lerp(-0.64, -0.26, enter);
     lid.rotation.set(pitch - open * 0.52, turn + open * 0.24, -open * 0.12);
-    // Keep the lid in front of the photographic plane throughout the lift.
-    lid.position.set(-open * 0.13, open * height / size, 1);
+    lid.position.set(-open * 0.13, open * height / size, 1.5);
     tray.rotation.set(pitch - unveil * 0.19, turn - unveil * 0.2, 0);
     tray.position.y = -unveil * height / size - open * 0.07;
     tray.visible = unveil < 1;
@@ -91,13 +91,12 @@ export async function createScene(canvas: HTMLCanvasElement, origin: HTMLElement
     const light = smoothstep(progress, 0.27, 0.5);
     inside.color.setScalar(lerp(0.06, 0.8, light));
     board.color.setScalar(lerp(0.09, 1, light));
-    shadow.opacity = 0.88 * (1 - smoothstep(progress, 0.59, 0.72));
+    shadow.opacity = 0.65 * (1 - smoothstep(progress, 0.59, 0.72));
     cake.visible = open > 0;
     cake.material.color.setScalar(lerp(0.045, 1, light));
-    cake.position.x = -0.04 * (1 - unveil);
     cake.position.y = -0.07 * open * (1 - unveil);
-    cake.scale.setScalar(lerp(0.91, targetSize / size, settle));
-    cake.rotation.z = Math.sin(settle * Math.PI) * 0.11;
+    cake.scale.setScalar(lerp(0.76, targetSize / size, settle));
+    cake.rotation.z = -0.12 * (1 - settle) + Math.sin(settle * Math.PI) * 0.11;
     renderer.render(scene, camera);
   }
 

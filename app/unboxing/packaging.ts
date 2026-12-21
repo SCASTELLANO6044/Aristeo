@@ -1,14 +1,6 @@
 import { CanvasTexture, SRGBColorSpace } from "three";
-
-const cream = "#ffe6b9";
-const tiles = [
-  "M0 5H10 M5 0V10 M1.5 1.5L8.5 8.5 M1.5 8.5L8.5 1.5 M5 0a5 5 0 1 0 .01 0",
-  "M0 0L3.33 10 6.66 0 10 10 M0 10L3.33 0 6.66 10 10 0",
-  "M0 5H10 M0 5a4 4 0 0 0 8 0 M8 5a2 2 0 0 1 0 4 M2 0q-2 1 0 2.5t0 2.5 M5 0q-2 1 0 2.5t0 2.5 M8 0q-2 1 0 2.5t0 2.5",
-  "M0 0q0 4 2.5 2V10 M7.5 10V2q2.5 2 2.5-2 M4.2 1V10 M5.8 1V10",
-  "M0 0a5 5 0 0 0 10 0 M3.2 4.7L1 10 M5 5V10 M6.8 4.7L9 10",
-  "M2 3a.7 .7 0 1 0 .01 0 M7 5a1.5 1.5 0 1 0 .01 0 M4 0a1.3 1.3 0 0 0 2.6 0 M8 2a.6 .6 0 1 0 .01 0 M1 10a1.5 1.5 0 0 1 3 0",
-].map(path => new Path2D(path));
+import { sidePattern } from "./sidePattern";
+import { wordmark } from "./wordmark";
 
 function paper(height: number, paint: (ctx: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement("canvas");
@@ -30,65 +22,87 @@ function paper(height: number, paint: (ctx: CanvasRenderingContext2D) => void) {
   return map;
 }
 
-export function lidPrint(logo: HTMLImageElement) {
+function printName(ctx: CanvasRenderingContext2D, width: number, y: number) {
+  ctx.save();
+  ctx.translate(512 - width / 2, y - width * 0.11);
+  ctx.scale(width / 500, width * 0.0022);
+  ctx.fillStyle = "#992e1d";
+  ctx.fill(wordmark, "evenodd");
+  ctx.restore();
+}
+
+export function lidPrint() {
   return paper(1024, ctx => {
-    ctx.drawImage(logo, 240, 240, 544, 544);
-    ctx.globalCompositeOperation = "source-in";
-    ctx.fillStyle = cream;
+    const stock = ctx.createLinearGradient(0, 0, 1024, 850);
+    stock.addColorStop(0, "#edd7be");
+    stock.addColorStop(0.6, "#e9cfae");
+    stock.addColorStop(1, "#dbbb9a");
+    ctx.fillStyle = stock;
     ctx.fillRect(0, 0, 1024, 1024);
-    ctx.globalCompositeOperation = "destination-over";
-    const ink = ctx.createLinearGradient(0, 0, 940, 1024);
-    ink.addColorStop(0, "#f96112");
-    ink.addColorStop(0.55, "#db4405");
-    ink.addColorStop(1, "#ad2f03");
+
+    // Low-contrast rings printed near the edges of the cream lid.
+    for (const [x, y, radius] of [[85, 760, 155], [465, 80, 135], [904, 805, 184]]) {
+      const ring = ctx.createRadialGradient(x, y, radius * 0.76, x, y, radius);
+      ring.addColorStop(0, "#a0663700");
+      ring.addColorStop(0.55, "#a0663714");
+      ring.addColorStop(1, "#a0663700");
+      ctx.fillStyle = ring;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+    printName(ctx, 590, 502);
+  });
+}
+
+export function frontPrint() {
+  return paper(216, ctx => {
+    const stock = ctx.createLinearGradient(0, 0, 0, 216);
+    stock.addColorStop(0, "#fff3da");
+    stock.addColorStop(0.07, "#fee9d0");
+    stock.addColorStop(0.95, "#ebd4ba");
+    stock.addColorStop(1, "#b18d71");
+    ctx.fillStyle = stock;
+    ctx.fillRect(0, 0, 1024, 216);
+    printName(ctx, 260, 86);
+  });
+}
+
+export function sidePrint() {
+  return paper(216, ctx => {
+    const ink = ctx.createLinearGradient(0, 0, 0, 216);
+    ink.addColorStop(0, "#8c281c");
+    ink.addColorStop(0.1, "#b73721");
+    ink.addColorStop(1, "#912719");
     ctx.fillStyle = ink;
-    ctx.fillRect(0, 0, 1024, 1024);
-    ctx.globalCompositeOperation = "source-over";
-    ctx.translate(512, 512);
-    ctx.scale(4, 4);
-    ctx.strokeStyle = cream;
-    ctx.lineWidth = 0.32;
-    for (let side = 0; side < 4; side++) {
-      ctx.save();
-      ctx.translate(-125, -125);
-      ctx.strokeRect(0, 0, 240, 10);
-      for (let tile = 0; tile < 24; tile++) {
-        ctx.stroke(tiles[tile % tiles.length]);
-        ctx.stroke(new Path2D("M10 0V10"));
-        ctx.translate(10, 0);
-      }
-      ctx.restore();
-      ctx.rotate(Math.PI / 2);
+    ctx.fillRect(0, 0, 1024, 216);
+    ctx.scale(10.24, 10.8);
+    ctx.strokeStyle = "#ffb987";
+    ctx.lineWidth = 0.38;
+    ctx.stroke(new Path2D("M0 10H100"));
+    for (const { upper, lower } of sidePattern(10)) {
+      ctx.stroke(new Path2D("M0 0V20"));
+      ctx.stroke(new Path2D(upper));
+      ctx.translate(0, 10);
+      ctx.stroke(new Path2D(lower));
+      ctx.translate(10, -10);
     }
   });
 }
 
-export function orangeBoard() {
-  return paper(384, ctx => {
-    const ink = ctx.createLinearGradient(0, 0, 0, 384);
-    ink.addColorStop(0, "#d7470a");
-    ink.addColorStop(0.42, "#ea5309");
-    ink.addColorStop(1, "#bd3907");
-    ctx.fillStyle = ink;
-    ctx.fillRect(0, 0, 1024, 384);
-  });
-}
-
 export function foldedPaper() {
-  return paper(384, ctx => {
-    const shade = ctx.createLinearGradient(0, 0, 0, 384);
-    shade.addColorStop(0, "#ffe8c7");
-    shade.addColorStop(0.7, "#f1c99b");
-    shade.addColorStop(1, "#bc7740");
+  return paper(216, ctx => {
+    const shade = ctx.createLinearGradient(0, 0, 0, 216);
+    shade.addColorStop(0, "#fff6eb");
+    shade.addColorStop(0.7, "#f4e3d1");
+    shade.addColorStop(1, "#be9576");
     ctx.fillStyle = shade;
-    ctx.fillRect(0, 0, 1024, 384);
+    ctx.fillRect(0, 0, 1024, 216);
     const fold = ctx.createLinearGradient(0, 0, 1024, 0);
     fold.addColorStop(0, "#89320577");
     fold.addColorStop(0.16, "#89320500");
     fold.addColorStop(0.84, "#89320500");
     fold.addColorStop(1, "#89320577");
     ctx.fillStyle = fold;
-    ctx.fillRect(0, 0, 1024, 384);
+    ctx.fillRect(0, 0, 1024, 216);
   });
 }
 
@@ -96,7 +110,7 @@ export function sliceShadow() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 512;
   const ctx = canvas.getContext("2d")!;
-  const footprint = new Path2D("M90 470 L210 90 Q370 100 475 279 Z");
+  const footprint = new Path2D("M146 464 L176 87 Q329 105 451 284 Z");
   ctx.fillStyle = "#471803";
   ctx.filter = "blur(24px)";
   ctx.fill(footprint);
@@ -109,7 +123,7 @@ export function sliceShadow() {
 
 export function liner() {
   return paper(1024, ctx => {
-    ctx.fillStyle = "#ffebcc";
+    ctx.fillStyle = "#fff6e8";
     ctx.fillRect(0, 0, 1024, 1024);
     const shade = ctx.createLinearGradient(0, -512, 0, -382);
     shade.addColorStop(0, "#7d2c0580");

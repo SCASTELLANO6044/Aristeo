@@ -88,31 +88,26 @@ nav a, .order-link { padding-block: .9rem; }
 }
 .hero-product {
   position: relative;
-  width: min(58vw, 101svh);
-  margin-right: max(7vw, 36vw - 50.5svh);
+  width: min(65vw, 114svh);
+  margin-right: max(4vw, 36.5vw - 57svh);
   perspective: 1200px;
 }
 .hero-cutout {
   position: relative;
-  width: 125%;
-  margin-left: -25%;
-  transform-origin: 60% 50%;
+  container-type: inline-size;
   pointer-events: none;
   filter: drop-shadow(-1.2vw 2.4vw 1.8vw rgb(12 3 0 / 60%));
 }
-@media (min-width: 761px) and (aspect-ratio > 1/1) {
-  .hero-cutout::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 106.25%;
-    background: url("/box-corner.svg") left center / contain no-repeat;
-    z-index: -1;
-  }
-}
-.hero-cutout img {
+.hero-cutout img { width: 100%; }
+.hero-box-side {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  mask: url("/portada-mask.svg") center / 100% 100% no-repeat;
+  height: 100%;
+}
+.hero-box-side [stroke] path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: max(.46px, .13cqw);
 }
 .headline {
   width: fit-content;
@@ -157,9 +152,9 @@ h1::first-line { font-size: 1.23em; }
 .details a { display: block; }
 .featured {
   position: absolute;
-  right: 23%;
+  right: 31%;
   bottom: 15%;
-  width: 73%;
+  width: 61%;
   height: 30%;
   transform: skewY(-15deg);
 }
@@ -356,8 +351,13 @@ footer .brand { margin-right: auto; }
   .headline { padding: calc(var(--nav-height) + 2rem) 0 0; }
   h1 { font-size: min(20vw, 9.5svh); }
   .tagline { margin: 1.7rem 0 .4rem; max-width: 27ch; font-size: .94rem; }
-  .hero-art { position: relative; order: 1; margin: -2rem calc(-1 * var(--gutter)) 0; flex: 1; }
-  .hero-product { width: 96%; margin-right: -4%; }
+  .hero-art {
+    position: relative;
+    order: 1;
+    margin: clamp(-2rem, 23rem - 100vw, 0px) calc(-1 * var(--gutter)) 0;
+    flex: 1;
+  }
+  .hero-product { width: 96%; margin-right: 2%; }
   .details { position: static; order: 2; justify-content: space-between; margin-block: 1.5rem; font-size: clamp(.75rem, 2.9vw, .875rem); }
   .details > * { padding: 0; border: 0; }
   .intro { flex-direction: column; align-items: start; gap: 1rem; margin-bottom: 1.5rem; }
@@ -370,7 +370,7 @@ footer .brand { margin-right: auto; }
 }
 @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
   .hero-art { margin-top: -19vw; }
-  .hero-product { width: 77%; }
+  .hero-product { width: 84%; }
 }
 @media (max-width: 600px) {
   .visit { grid-template-columns: 1fr; }
@@ -385,8 +385,9 @@ footer .brand { margin-right: auto; }
   .details { font-size: .875rem; }
   footer.label { font-size: .75rem; }
 }
-@media (max-width: 359px) {
-  .hero-art { margin-top: 0; }
+@media (max-width: 440px) and (max-height: 740px) {
+  .headline { padding-top: calc(var(--nav-height) + 1rem); }
+  .tagline { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
