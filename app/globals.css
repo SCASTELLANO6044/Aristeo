@@ -1,5 +1,11 @@
 @import "./order.css";
 
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar { display: none; }
+
 :root {
   --ink: #21140f;
   --cream: #fff3e0;
