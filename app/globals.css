@@ -109,6 +109,26 @@ nav a, .order-link { padding-block: .9rem; }
   vector-effect: non-scaling-stroke;
   stroke-width: max(.46px, .13cqw);
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* A filter on the tilting parent flattens the art before perspective is applied. */
+  .hero-cutout {
+    aspect-ratio: 3 / 2;
+    transform-style: preserve-3d;
+    filter: none;
+  }
+  /* Render both layers at 2x. The tiny rotation keeps the same 3D sampling at rest. */
+  .hero-cutout img, .hero-box-side {
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 200%;
+    max-width: none;
+    transform-origin: top left;
+    transform: rotateY(.001deg) scale(.5);
+  }
+  .hero-cutout img { filter: drop-shadow(-2.4vw 4.8vw 3.6vw rgb(12 3 0 / 60%)); }
+  .hero-box-side [stroke] path { stroke-width: max(.92px, .26cqw); }
+}
 .headline {
   width: fit-content;
   padding: calc(var(--nav-height) + 1rem) 0 8rem;
