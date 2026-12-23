@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Brand } from "./Brand";
+import { HeroBoxSide } from "./HeroBoxSide";
 import { Menu, Order } from "./Order";
 import { Visit } from "./Visit";
 import { Motion } from "./Motion";
@@ -43,9 +44,10 @@ function Hero() {
               src="/portada.webp"
               width={1536}
               height={1024}
-              alt="Porción de tarta de queso clásica junto a una caja naranja de Aristeo"
+              alt="Porción de tarta de queso clásica junto a la caja de Aristeo con tapa crema y laterales estampados en rojo"
               preload
             />
+            <HeroBoxSide />
           </div>
           <a className="featured" href="#carta" aria-label="Ver la Clásica en la carta">
             <span className="label">

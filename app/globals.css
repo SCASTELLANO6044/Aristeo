@@ -1,6 +1,12 @@
 @import "./order.css";
 @import "./carta/gallery.css";
 
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar { display: none; }
+
 :root {
   --ink: #21140f;
   --cream: #fff3e0;
@@ -89,31 +95,46 @@ nav a, .order-link { padding-block: .9rem; }
 }
 .hero-product {
   position: relative;
-  width: min(58vw, 101svh);
-  margin-right: max(7vw, 36vw - 50.5svh);
+  width: min(65vw, 114svh);
+  margin-right: max(4vw, 36.5vw - 57svh);
   perspective: 1200px;
 }
 .hero-cutout {
   position: relative;
-  width: 125%;
-  margin-left: -25%;
-  transform-origin: 60% 50%;
+  container-type: inline-size;
   pointer-events: none;
   filter: drop-shadow(-1.2vw 2.4vw 1.8vw rgb(12 3 0 / 60%));
 }
-@media (min-width: 761px) and (aspect-ratio > 1/1) {
-  .hero-cutout::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 106.25%;
-    background: url("/box-corner.svg") left center / contain no-repeat;
-    z-index: -1;
-  }
-}
-.hero-cutout img {
+.hero-cutout img { width: 100%; }
+.hero-box-side {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  mask: url("/portada-mask.svg") center / 100% 100% no-repeat;
+  height: 100%;
+}
+.hero-box-side [stroke] path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: max(.46px, .13cqw);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* A filter on the tilting parent flattens the art before perspective is applied. */
+  .hero-cutout {
+    aspect-ratio: 3 / 2;
+    transform-style: preserve-3d;
+    filter: none;
+  }
+  /* Render both layers at 2x. The tiny rotation keeps the same 3D sampling at rest. */
+  .hero-cutout img, .hero-box-side {
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 200%;
+    max-width: none;
+    transform-origin: top left;
+    transform: rotateY(.001deg) scale(.5);
+  }
+  .hero-cutout img { filter: drop-shadow(-2.4vw 4.8vw 3.6vw rgb(12 3 0 / 60%)); }
+  .hero-box-side [stroke] path { stroke-width: max(.92px, .26cqw); }
 }
 .headline {
   width: fit-content;
@@ -158,9 +179,9 @@ h1::first-line { font-size: 1.23em; }
 .details a { display: block; }
 .featured {
   position: absolute;
-  right: 23%;
+  right: 31%;
   bottom: 15%;
-  width: 73%;
+  width: 61%;
   height: 30%;
   transform: skewY(-15deg);
 }
@@ -226,6 +247,11 @@ h2 { font-size: clamp(3.5rem, min(8.5vw, 17svh), 12rem); }
   inset: 0;
   z-index: 1;
   pointer-events: none;
+}
+@media (pointer: coarse) {
+  /* Let the full box scroll into view before it sticks, even in landscape. */
+  .visit-story { display: grid; grid-template-rows: auto auto; }
+  .box-stage { grid-row: 2 / 3; top: -100svh; }
 }
 .box-stage canvas {
   position: sticky;
@@ -303,8 +329,13 @@ footer .brand { margin-right: auto; }
   .headline { padding: calc(var(--nav-height) + 2rem) 0 0; }
   h1 { font-size: min(20vw, 9.5svh); }
   .tagline { margin: 1.7rem 0 .4rem; max-width: 27ch; font-size: .94rem; }
-  .hero-art { position: relative; order: 1; margin: -2rem calc(-1 * var(--gutter)) 0; flex: 1; }
-  .hero-product { width: 96%; margin-right: -4%; }
+  .hero-art {
+    position: relative;
+    order: 1;
+    margin: clamp(-2rem, 23rem - 100vw, 0px) calc(-1 * var(--gutter)) 0;
+    flex: 1;
+  }
+  .hero-product { width: 96%; margin-right: 2%; }
   .details { position: static; order: 2; justify-content: space-between; margin-block: 1.5rem; font-size: clamp(.75rem, 2.9vw, .875rem); }
   .details > * { padding: 0; border: 0; }
   h2 { font-size: 16.5vw; }
@@ -316,7 +347,7 @@ footer .brand { margin-right: auto; }
 }
 @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
   .hero-art { margin-top: -19vw; }
-  .hero-product { width: 77%; }
+  .hero-product { width: 84%; }
 }
 @media (max-width: 600px) {
   .visit { grid-template-columns: 1fr; }
@@ -329,8 +360,9 @@ footer .brand { margin-right: auto; }
   .details { font-size: .875rem; }
   footer.label { font-size: .75rem; }
 }
-@media (max-width: 359px) {
-  .hero-art { margin-top: 0; }
+@media (max-width: 440px) and (max-height: 740px) {
+  .headline { padding-top: calc(var(--nav-height) + 1rem); }
+  .tagline { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
